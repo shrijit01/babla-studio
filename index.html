@@ -2858,12 +2858,43 @@
 
           window.Shery.textAnimate('.shery-rise', {
             style: 1,
-            y: reducedMotion ? 0 : 16,
-            delay: reducedMotion ? 0.005 : 0.025,
-            duration: reducedMotion ? 0.25 : 0.8,
+            y: reducedMotion ? 0 : 20,
+            delay: reducedMotion ? 0.005 : 0.032,
+            duration: reducedMotion ? 0.25 : 1.0,
             ease: 'cubic-bezier(0.23, 1, 0.320, 1)',
           });
           groupSheryRiseWords();
+
+          // Delay below-the-fold Scroll-Triggered Rise until headings enter clear view cleanly
+          if (!reducedMotion && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+            const heroRise = document.getElementById('hero-title-rise');
+            window.ScrollTrigger.getAll().forEach((st) => {
+              if (st.trigger && st.trigger !== heroRise && st.trigger.classList.contains('shery-rise')) {
+                if (st.animation) st.animation.kill();
+                st.kill();
+              }
+            });
+            document.querySelectorAll('.shery-rise').forEach((el) => {
+              if (el === heroRise) return;
+              const charSpans = el.querySelectorAll('.shery-rise-word > span');
+              if (!charSpans.length) return;
+              window.gsap.set(charSpans, { clearProps: 'opacity,transform' });
+              window.gsap.from(charSpans, {
+                scrollTrigger: {
+                  trigger: el,
+                  start: 'top 68%',
+                  once: true,
+                },
+                delay: 0.25,
+                y: 22,
+                stagger: 0.035,
+                duration: 1.15,
+                opacity: 0,
+                ease: 'cubic-bezier(0.23, 1, 0.320, 1)',
+              });
+            });
+          }
+
           if (typeof window.ScrollTrigger !== 'undefined') {
             window.ScrollTrigger.refresh();
             if (document.fonts && document.fonts.ready) {
