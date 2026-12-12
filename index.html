@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/vendor/Shery.css" />
 
   <style>
     /* ==========================================================================
@@ -54,6 +55,22 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+    }
+
+    /* Keep SheryJS WebGL canvas cleanly visible above section fills & below UI chrome/modals */
+    ._canvas_container {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 1 !important;
+      pointer-events: none !important;
+    }
+
+    /* Keep Scroll-Triggered Rise letters grouped per word cleanly across viewports */
+    .shery-rise-word {
+      display: inline-block;
+      white-space: nowrap;
     }
 
     img, svg {
@@ -379,16 +396,29 @@
 
     .hero-figure {
       margin: 0;
+      padding: 6px;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--line);
       background-color: var(--surface);
     }
-    .hero-figure img {
+    .hero-gooey-stage {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: transparent;
+    }
+    .hero-gooey-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: center 22%;
+      display: block;
     }
 
     @media (max-width: 900px) {
@@ -478,42 +508,43 @@
       position: relative;
       display: block;
       width: 100%;
-      padding: 0;
+      padding: 6px 6px 0;
       border: 1px solid var(--line);
       border-radius: 12px;
       overflow: hidden;
       background-color: var(--surface);
       text-align: left;
-      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+      transition: border-color 0.25s var(--ease);
     }
     .work-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(11, 11, 11, 0.35);
+      border-color: rgba(11, 11, 11, 0.45);
     }
     .work-card-media {
+      position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
+      border-radius: 8px;
       overflow: hidden;
-      background-color: #1F1E1C;
+      background-color: transparent;
     }
     .work-card-media img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
-      transition: transform 0.35s var(--ease);
-    }
-    .work-card:hover .work-card-media img {
-      transform: scale(1.03);
+      display: block;
     }
     .work-card-meta {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 12px 8px;
       background-color: var(--surface);
-      border-top: 1px solid var(--line);
     }
     .work-card-title {
       font-family: 'Inter Tight', 'Inter', sans-serif;
@@ -1626,7 +1657,7 @@
     <section id="top" class="hero-section">
       <div class="container hero-grid">
         <div>
-          <h1 class="hero-title">Babla Studio<sup>®</sup></h1>
+          <h1 class="hero-title"><span id="hero-title-rise" class="shery-rise">Babla Studio</span><sup>®</sup></h1>
 
           <div class="hero-subrow">
             <p class="hero-lead">
@@ -1650,7 +1681,14 @@
         </div>
 
         <figure class="hero-figure">
-          <img src="/assets/prewedding.jpg" alt="Babla Studio Pre-Wedding Couple Portrait" />
+          <div id="hero-gooey-stage"
+               class="hero-gooey-stage"
+               role="button"
+               tabindex="0"
+               aria-label="Interactive Babla Studio flagship portrait showcase — move cursor to liquid blend or click to morph between Pre-Wedding and Destination photography">
+            <img src="/assets/destination.jpg" alt="Babla Studio Destination Wedding Portrait" loading="eager" decoding="async" />
+            <img src="/assets/prewedding.jpg" alt="Babla Studio Pre-Wedding Couple Portrait" loading="eager" decoding="async" />
+          </div>
         </figure>
       </div>
     </section>
@@ -1663,7 +1701,7 @@
         <div class="work-header-row">
           <div>
             <p class="mono-kicker">01 / SELECTED WORK</p>
-            <h2 class="section-title">Selected Work</h2>
+            <h2 class="section-title shery-rise">Selected Work</h2>
           </div>
           <a href="https://www.instagram.com/bablastudio/" target="_blank" rel="noopener noreferrer" class="porta-link">
             <span class="paren paren-l">(</span><span>@bablastudio ↗</span><span class="paren paren-r">)</span>
@@ -1676,7 +1714,7 @@
             <span>Trusted by 500+ Wedding Families Across India</span>
           </div>
 
-          <h3 class="work-headline">
+          <h3 class="work-headline shery-rise">
             Every Ritual, Framed Like Timeless Cinema.
           </h3>
 
@@ -1707,7 +1745,7 @@
         <div class="studio-grid">
           <div>
             <p class="mono-kicker">02 / STUDIO</p>
-            <h2 class="section-title">Twenty years of timeless weddings.</h2>
+            <h2 class="section-title shery-rise">Twenty years of timeless weddings.</h2>
           </div>
 
           <div class="studio-body">
@@ -1762,7 +1800,7 @@
       <div class="container">
         <div class="services-header">
           <p class="mono-kicker">03 / SERVICES</p>
-          <h2 class="section-title">Capabilities &amp; Services</h2>
+          <h2 class="section-title shery-rise">Capabilities &amp; Services</h2>
         </div>
 
         <ul id="services-list" class="services-list">
@@ -1916,7 +1954,7 @@
       <div class="container faq-grid">
         <div class="faq-sticky-col">
           <p class="mono-kicker">04 / FAQ</p>
-          <h2 class="section-title">Frequently Asked Questions</h2>
+          <h2 class="section-title shery-rise">Frequently Asked Questions</h2>
           <p class="faq-lead">
             Have a specific ceremony schedule or destination venue in mind? Message us directly on WhatsApp or call our Rewa studio.
           </p>
@@ -2288,7 +2326,7 @@
           <p class="legal-meta">External Services &amp; Embed Disclosure</p>
           <h3>Third-Party Services, Fonts &amp; Outbound Links</h3>
           <ul>
-            <li><strong>Zero Embedded Tracking Iframes:</strong> No hidden social widgets, Google Maps iframes, YouTube tracking frames, or external chat scripts run inside this website. All gallery photography (<code>/assets/*</code>) is served locally over HTTPS.</li>
+            <li><strong>Zero Embedded Tracking Iframes:</strong> No hidden social widgets, Google Maps iframes, YouTube tracking frames, or external chat scripts run inside this website. All gallery photography and animation bundles (<code>/assets/*</code>, <code>/assets/vendor/*</code>) are served locally over HTTPS.</li>
             <li><strong>Typography CDN:</strong> Stylesheets link to Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) for display typography with system sans-serif fallbacks.</li>
             <li><strong>Supplementary Service Image CDN:</strong> One editorial illustration frame inside Services (Royal Indian Wedding) loads from Unsplash CDN (<code>images.unsplash.com</code>).</li>
             <li><strong>User-Initiated Outbound Links:</strong> Clicking WhatsApp (<code>wa.me</code>), Instagram (<code>instagram.com</code>), Google Maps, or developer credit links opens external services under their own privacy policies with <code>rel="noopener noreferrer"</code> and <code>strict-origin-when-cross-origin</code> protection.</li>
@@ -2303,7 +2341,7 @@
           <ul>
             <li>Skip-to-main-content navigation link, semantic HTML5 landmarks, and verified text contrast ratios.</li>
             <li>Full keyboard support (<code>Tab</code>, <code>Enter</code>, <code>Space</code>, <code>ArrowLeft</code>/<code>ArrowRight</code> in Work viewer, <code>Escape</code> on dialogs, visible focus outlines, and interactive Services accordion buttons).</li>
-            <li>Lightweight static layout with zero heavy 3D motion triggers and descriptive alternative text on all portfolio photography.</li>
+            <li>Respects <code>prefers-reduced-motion: reduce</code> (automatically disabling WebGL shaders and scroll-triggered character motion when enabled) alongside descriptive alternative text on all portfolio photography.</li>
           </ul>
           <h4>14-Point Legal &amp; Compliance Protections Covered</h4>
           <ul>
@@ -2317,8 +2355,12 @@
   </div>
 
   <!-- ========================================================================
-       SELF-CONTAINED INTERACTIVE SCRIPT
+       SHERYJS & SELF-CONTAINED INTERACTIVE SCRIPT
        ======================================================================== -->
+  <script src="/assets/vendor/gsap.min.js"></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="/assets/vendor/three.min.js"></script>
+  <script src="/assets/vendor/Shery.js"></script>
   <script>
     (function () {
       'use strict';
@@ -2375,42 +2417,48 @@
           label: 'Pre-Wedding Shoot',
           desc: 'Intimate pre-wedding portraits bathed in warm golden-hour light, capturing unscripted movement and timeless chemistry before the vows.',
           img: '/assets/prewedding.jpg',
-          fallback: '/assets/prewedding.jpg'
+          fallback: '/assets/prewedding.jpg',
+          shaderClass: 'shery-img-s2'
         },
         {
           label: 'Haldi Ceremony',
           desc: 'Vibrant yellow marigolds, organic turmeric blessings, and joyful family laughter captured in crisp natural morning light.',
           img: '/assets/haldi.jpg',
-          fallback: '/assets/haldi.jpg'
+          fallback: '/assets/haldi.jpg',
+          shaderClass: 'shery-img-s5'
         },
         {
           label: 'Mehendi & Henna',
           desc: 'Every intricate bridal henna motif, floral hand ornament, and whispered sisterhood moment preserved in crisp detail.',
           img: '/assets/mehendi.jpg',
-          fallback: '/assets/mehendi.jpg'
+          fallback: '/assets/mehendi.jpg',
+          shaderClass: 'shery-img-s6'
         },
         {
           label: 'Baby Shoot & Newborn',
           desc: 'Gentle newborn and milestone portraits paced around your baby’s comfort with soft natural studio light and heirloom warmth.',
           img: '/assets/baby-newborn.jpg',
-          fallback: '/assets/baby-newborn.jpg'
+          fallback: '/assets/baby-newborn.jpg',
+          shaderClass: 'shery-img-s2'
         },
         {
           label: 'Maternity Shoot',
           desc: 'Graceful editorial maternity sessions celebrating radiant motherhood in serene outdoor locations or our Rewa studio.',
           img: '/assets/maternity.jpg',
-          fallback: '/assets/maternity.jpg'
+          fallback: '/assets/maternity.jpg',
+          shaderClass: 'shery-img-s5'
         },
         {
           label: 'Destination Wedding',
           desc: 'Multi-day destination celebrations filmed across heritage forts, lakeside palaces, and sweeping 4K aerial vistas.',
           img: '/assets/destination.jpg',
-          fallback: '/assets/destination.jpg'
+          fallback: '/assets/destination.jpg',
+          shaderClass: 'shery-img-s6'
         }
       ];
 
       // ----------------------------------------------------------------------
-      // 3. Clean Responsive Portfolio Grid (10k Starter Edition)
+      // 3. Portfolio Grid with SheryJS WebGL Shaders (10k Edition)
       // ----------------------------------------------------------------------
       const workGrid = document.getElementById('work-grid');
       if (workGrid) {
@@ -2426,7 +2474,8 @@
           const img = document.createElement('img');
           img.src = item.img;
           img.alt = item.label;
-          img.loading = idx < 3 ? 'eager' : 'lazy';
+          if (item.shaderClass) img.className = item.shaderClass;
+          img.loading = 'eager';
           img.decoding = 'async';
           img.onerror = function () {
             if (this.src !== resolveImgUrl(item.fallback)) {
@@ -2734,6 +2783,174 @@
         if (e.key !== 'Escape') return;
         if (legalModal && legalModal.classList.contains('is-open')) closeLegalModal();
       });
+
+      // ----------------------------------------------------------------------
+      // 9. SheryJS Effects (Gooey Hero Stage, Shaders 2/5/6, Scroll-Triggered Rise)
+      // ----------------------------------------------------------------------
+      const heroStageEl = document.getElementById('hero-gooey-stage');
+      if (heroStageEl) {
+        heroStageEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            heroStageEl.click();
+          }
+        });
+      }
+
+      function waitForTargetImages(selectors) {
+        const imgs = [];
+        selectors.forEach((sel) => {
+          document.querySelectorAll(sel).forEach((el) => imgs.push(el));
+        });
+        return Promise.all(
+          imgs.map((img) => {
+            if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+            return new Promise((resolve) => {
+              const done = () => resolve();
+              img.addEventListener('load', done, { once: true });
+              img.addEventListener('error', done, { once: true });
+              window.setTimeout(done, 4000);
+            });
+          })
+        );
+      }
+
+      function groupSheryRiseWords() {
+        document.querySelectorAll('.shery-rise').forEach((el) => {
+          const spans = Array.from(el.children);
+          if (!spans.length) return;
+          const frag = document.createDocumentFragment();
+          let wordWrap = null;
+          spans.forEach((sp) => {
+            if (sp.textContent === '\u2000' || sp.textContent === ' ') {
+              if (wordWrap) {
+                frag.appendChild(wordWrap);
+                wordWrap = null;
+              }
+              frag.appendChild(document.createTextNode(' '));
+            } else {
+              if (!wordWrap) {
+                wordWrap = document.createElement('span');
+                wordWrap.className = 'shery-rise-word';
+              }
+              wordWrap.appendChild(sp);
+            }
+          });
+          if (wordWrap) frag.appendChild(wordWrap);
+          el.replaceChildren(frag);
+        });
+      }
+
+      function initSheryEffects() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (typeof window.Shery === 'undefined') return;
+
+        try {
+          if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+            window.gsap.registerPlugin(window.ScrollTrigger);
+          }
+
+          window.Shery.textAnimate('.shery-rise', {
+            style: 1,
+            y: 16,
+            delay: 0.025,
+            duration: 0.8,
+            ease: 'cubic-bezier(0.23, 1, 0.320, 1)',
+          });
+          groupSheryRiseWords();
+          if (typeof window.ScrollTrigger !== 'undefined') {
+            window.ScrollTrigger.refresh();
+          }
+        } catch (err) {
+          console.error('Shery textAnimate skipped:', err);
+        }
+
+        const probeCanvas = document.createElement('canvas');
+        const hasWebGL = Boolean(
+          probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl')
+        );
+        if (!hasWebGL) return;
+
+        waitForTargetImages(['#hero-gooey-stage img', '.work-card-media img']).then(() => {
+          try {
+            window.Shery.imageEffect('#hero-gooey-stage', {
+              style: 5,
+              gooey: true,
+              debug: false,
+              config: {
+                a: { value: 2 },
+                b: { value: 0.75 },
+                infiniteGooey: { value: true },
+                metaball: { value: 0.28 },
+                noise_height: { value: 0.55 },
+                noise_scale: { value: 12 },
+                noise_speed: { value: 0.35 },
+                discard_threshold: { value: 0.5 },
+                antialias_threshold: { value: 0.008 },
+                growSize: { value: 4 },
+                durationOut: { value: 0.8 },
+                durationIn: { value: 1.1 },
+                noEffectGooey: { value: true },
+                shapeRadius: { value: 0.025 },
+                shapeEdgeSoftness: { value: 0.02 },
+                zindex: { value: 1 },
+              },
+            });
+
+            window.Shery.imageEffect('.shery-img-s2', {
+              style: 2,
+              debug: false,
+              config: {
+                frequency: { value: 42 },
+                strength: { value: 0.22 },
+                mode: { value: -3 },
+                distortion: { value: true },
+                quality: { value: 4 },
+                onMouse: { value: 0 },
+                shapeRadius: { value: 0.025 },
+                shapeEdgeSoftness: { value: 0.02 },
+                zindex: { value: 1 },
+              },
+            });
+
+            window.Shery.imageEffect('.shery-img-s5', {
+              style: 5,
+              debug: false,
+              config: {
+                a: { value: 2 },
+                b: { value: 0.75 },
+                onMouse: { value: 0 },
+                shapeRadius: { value: 0.025 },
+                shapeEdgeSoftness: { value: 0.02 },
+                zindex: { value: 1 },
+              },
+            });
+
+            window.Shery.imageEffect('.shery-img-s6', {
+              style: 6,
+              debug: false,
+              config: {
+                noiseDetail: { value: 12 },
+                distortionAmount: { value: 3.2 },
+                scale: { value: 36 },
+                speed: { value: 0.79 },
+                onMouse: { value: 0 },
+                shapeRadius: { value: 0.025 },
+                shapeEdgeSoftness: { value: 0.02 },
+                zindex: { value: 1 },
+              },
+            });
+          } catch (err) {
+            console.error('Shery imageEffect fallback to static:', err);
+          }
+        });
+      }
+
+      if (document.readyState === 'complete') {
+        initSheryEffects();
+      } else {
+        window.addEventListener('load', initSheryEffects, { once: true });
+      }
     })();
   </script>
 </body>
