@@ -1347,14 +1347,6 @@
       font-size: 12.5px;
       color: var(--mute);
     }
-    .footer-legal-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-right: 4px;
-    }
     .footer-legal-btn {
       background: none;
       border: none;
@@ -2110,17 +2102,13 @@
         <div id="footer-wordmark" aria-label="Babla Studio">BABLA STUDIO</div>
       </div>
 
-      <!-- Legal, Privacy, Refund, Copyright & Accessibility Links -->
-      <nav aria-label="Legal & Compliance" class="footer-legal-bar">
-        <span class="footer-legal-label">Legal &amp; Trust:</span>
+      <!-- Legal, Privacy, Cookie & Refund Links -->
+      <nav aria-label="Legal Policies" class="footer-legal-bar">
         <button type="button" class="footer-legal-btn" data-legal-open="privacy">Privacy Policy</button>
         <button type="button" class="footer-legal-btn" data-legal-open="terms">Terms &amp; Conditions</button>
         <button type="button" class="footer-legal-btn" data-legal-open="cookies">Cookie Policy</button>
         <button type="button" class="footer-legal-btn" id="open-cookie-prefs">Cookie Settings</button>
         <button type="button" class="footer-legal-btn" data-legal-open="refund">Refund &amp; Cancellation</button>
-        <button type="button" class="footer-legal-btn" data-legal-open="copyright">Image Copyright &amp; Removal</button>
-        <button type="button" class="footer-legal-btn" data-legal-open="thirdparty">Third-Party Disclosure</button>
-        <button type="button" class="footer-legal-btn" data-legal-open="accessibility">Accessibility &amp; 14-Point Check</button>
       </nav>
 
       <!-- Bottom Copyright & Credit Row -->
@@ -2230,7 +2218,7 @@
   </aside>
 
   <!-- ========================================================================
-       11. LEGAL, PRIVACY, REFUND, COPYRIGHT & ACCESSIBILITY HUB MODAL
+       11. LEGAL, PRIVACY, COOKIE & REFUND MODAL
        ======================================================================== -->
   <div id="legal-modal"
        role="dialog"
@@ -2248,9 +2236,6 @@
         <button type="button" role="tab" class="legal-tab-btn" data-legal-tab="terms" aria-selected="false">Terms &amp; Conditions</button>
         <button type="button" role="tab" class="legal-tab-btn" data-legal-tab="cookies" aria-selected="false">Cookie Policy</button>
         <button type="button" role="tab" class="legal-tab-btn" data-legal-tab="refund" aria-selected="false">Refund Policy</button>
-        <button type="button" role="tab" class="legal-tab-btn" data-legal-tab="copyright" aria-selected="false">Image Copyright</button>
-        <button type="button" role="tab" class="legal-tab-btn" data-legal-tab="thirdparty" aria-selected="false">Third-Party Embeds</button>
-        <button type="button" role="tab" class="legal-tab-btn" data-legal-tab="accessibility" aria-selected="false">Accessibility &amp; 14-Check Audit</button>
       </div>
 
       <div id="legal-body" class="legal-body" tabindex="0">
@@ -2309,47 +2294,6 @@
             <li><strong>Installments Prior to Event:</strong> Additional milestone amounts paid beyond the initial reservation retainer (minus already incurred travel/permit costs or pre-wedding shoot deliverables) may be credited or refunded as specified in your signed package invoice.</li>
             <li><strong>Custom Creative Deliverables:</strong> Completed albums, edited photographs, and 4K wedding films are bespoke creative works and are non-refundable once delivered; objective technical or color correction requests are addressed within the agreed revision window.</li>
           </ul>
-        </section>
-
-        <!-- 5. Image Copyright & Takedown -->
-        <section class="legal-panel" data-legal-panel="copyright">
-          <p class="legal-meta">© 2026 Babla Studio® · Model Release &amp; DMCA / Takedown</p>
-          <h3>Image Copyright, Likeness &amp; Rapid Removal Policy</h3>
-          <ul>
-            <li><strong>Studio Original Portfolio:</strong> Original photographs displayed from Babla Studio® weddings, Haldi, Mehendi, Pre-Wedding, Maternity, Newborn, and Destination shoots (including local <code>/assets/*</code> media) remain copyrighted intellectual property of Babla Studio®. Copying, scraping, watermark removal, AI dataset scraping, or commercial reuse without written license is prohibited.</li>
-            <li><strong>Illustrative Stock Attribution:</strong> Any supplementary placeholder wedding frames loaded from Unsplash (<code>images.unsplash.com</code>) remain under the Unsplash License and are not claimed as proprietary client shots.</li>
-            <li><strong>Client Likeness, Minors &amp; Takedown Notice:</strong> Portfolio frames are published respecting client permission. Any featured client, family guest, parent/guardian of a minor, or copyright owner may request immediate removal or replacement by emailing <a href="mailto:rock.babla08@gmail.com" style="text-decoration:underline;color:var(--accent);">rock.babla08@gmail.com</a> — verified requests are fulfilled within 48 hours.</li>
-          </ul>
-        </section>
-
-        <!-- 6. Third-Party Embeds & Security -->
-        <section class="legal-panel" data-legal-panel="thirdparty">
-          <p class="legal-meta">External Services &amp; Embed Disclosure</p>
-          <h3>Third-Party Services, Fonts &amp; Outbound Links</h3>
-          <ul>
-            <li><strong>Zero Embedded Tracking Iframes:</strong> No hidden social widgets, Google Maps iframes, YouTube tracking frames, or external chat scripts run inside this website. All gallery photography and animation bundles (<code>/assets/*</code>, <code>/assets/vendor/*</code>) are served locally over HTTPS.</li>
-            <li><strong>Typography CDN:</strong> Stylesheets link to Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) for display typography with system sans-serif fallbacks.</li>
-            <li><strong>Supplementary Service Image CDN:</strong> One editorial illustration frame inside Services (Royal Indian Wedding) loads from Unsplash CDN (<code>images.unsplash.com</code>).</li>
-            <li><strong>User-Initiated Outbound Links:</strong> Clicking WhatsApp (<code>wa.me</code>), Instagram (<code>instagram.com</code>), Google Maps, or developer credit links opens external services under their own privacy policies with <code>rel="noopener noreferrer"</code> and <code>strict-origin-when-cross-origin</code> protection.</li>
-          </ul>
-        </section>
-
-        <!-- 7. Accessibility & 14-Check Audit -->
-        <section class="legal-panel" data-legal-panel="accessibility">
-          <p class="legal-meta">WCAG 2.1 Level AA · Grievance Officer &amp; Audit</p>
-          <h3>Accessibility Statement &amp; 14-Point Legal Checklist</h3>
-          <p>Babla Studio® is committed to ensuring digital accessibility across desktop, mobile, and assistive technologies:</p>
-          <ul>
-            <li>Skip-to-main-content navigation link, semantic HTML5 landmarks, and verified text contrast ratios.</li>
-            <li>Full keyboard support (<code>Tab</code>, <code>Enter</code>, <code>Space</code>, <code>ArrowLeft</code>/<code>ArrowRight</code> in Work viewer, <code>Escape</code> on dialogs, visible focus outlines, and interactive Services accordion buttons).</li>
-            <li>Respects <code>prefers-reduced-motion: reduce</code> (switching WebGL image shaders to hover-only trigger and toning down displacement) alongside descriptive alternative text on all portfolio photography.</li>
-          </ul>
-          <h4>14-Point Legal &amp; Compliance Protections Covered</h4>
-          <ul>
-            <li>1. Privacy Policy (DPDP Act 2023) · 2. Terms &amp; Conditions · 3. Cookie Policy · 4. Interactive Cookie Consent &amp; Settings · 5. Refund &amp; Rescheduling Policy · 6. Direct-Contact Consent (Zero On-Page Forms) · 7. Data Minimization (Only Necessary Details) · 8. Third-Party Services &amp; Zero Hidden Iframes · 9. WCAG Accessibility &amp; Keyboard Controls · 10. Image Copyright &amp; Stock Attribution · 11. Quote / Color Accuracy Disclaimer · 12. 48-Hour Photo / Minor Takedown Mechanism · 13. HTTPS Security Headers &amp; <code>rel="noopener noreferrer"</code> · 14. Rewa, MP Grievance Contact &amp; Jurisdiction.</li>
-          </ul>
-          <h4>Grievance &amp; Accessibility Contact</h4>
-          <p>Owner / Grievance Desk: Babla Studio®, Rewa, MP · Email: <a href="mailto:rock.babla08@gmail.com" style="text-decoration:underline;color:var(--accent);">rock.babla08@gmail.com</a> · Phone: <a href="tel:+919713197312" style="text-decoration:underline;color:var(--accent);">+91 97131 97312</a>.</p>
         </section>
       </div>
     </div>
