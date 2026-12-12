@@ -1231,7 +1231,7 @@
     }
 
     /* ==========================================================================
-       10. ACCESSIBILITY, LEGAL HUB, COOKIE BANNER & INQUIRY CONSENT MODAL
+       10. ACCESSIBILITY, LEGAL HUB & COOKIE BANNER
        ========================================================================== */
     .skip-link {
       position: fixed;
@@ -1395,7 +1395,7 @@
       }
     }
 
-    /* Legal Hub & Inquiry Consent Dialogs */
+    /* Legal Hub Dialog */
     .compliance-modal {
       position: fixed;
       inset: 0;
@@ -1519,61 +1519,6 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--mute);
-    }
-    .inquiry-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .inq-field label {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .inq-field input,
-    .inq-field select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(11, 11, 11, 0.22);
-      background-color: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 14px;
-    }
-    .inq-consent-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 10px;
-      background-color: var(--surface);
-      border: 1px solid var(--line);
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: rgba(11, 11, 11, 0.86);
-    }
-    .inq-consent-row input {
-      margin-top: 3px;
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      accent-color: var(--accent);
-    }
-    .inq-submit-btn {
-      padding: 12px 20px;
-      border-radius: 999px;
-      border: none;
-      background-color: var(--ink);
-      color: var(--bg);
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: background-color 0.2s var(--ease);
-    }
-    .inq-submit-btn:hover {
-      background-color: var(--accent);
     }
   </style>
 </head>
@@ -1942,7 +1887,7 @@
           <p class="mono-kicker">04 / FAQ</p>
           <h2 class="section-title">Frequently Asked Questions</h2>
           <p class="faq-lead">
-            Have a specific ceremony schedule or destination venue in mind? Message us directly on WhatsApp or send a minimal-data inquiry with consent.
+            Have a specific ceremony schedule or destination venue in mind? Message us directly on WhatsApp or call our Rewa studio.
           </p>
           <div class="faq-direct-links">
             <a href="https://wa.me/919713197312?text=Hi%20Babla%20Studio%2C%20I%27d%20like%20to%20inquire%20about%20wedding%20photography%20%26%20cinema."
@@ -1950,9 +1895,6 @@
                class="porta-link">
               <span class="paren paren-l">(</span><span>Ask on WhatsApp →</span><span class="paren paren-r">)</span>
             </a>
-            <button type="button" id="open-inquiry-faq" class="porta-link" style="background:none;border:none;padding:0;font-size:inherit;width:fit-content;">
-              <span class="paren paren-l">(</span><span>Inquiry Form (With Consent) →</span><span class="paren paren-r">)</span>
-            </button>
             <a href="tel:+919713197312" class="porta-link">
               <span class="paren paren-l">(</span><span>+91 97131 97312</span><span class="paren paren-r">)</span>
             </a>
@@ -2109,7 +2051,6 @@
         <button type="button" class="footer-legal-btn" data-legal-open="copyright">Image Copyright &amp; Removal</button>
         <button type="button" class="footer-legal-btn" data-legal-open="thirdparty">Third-Party Disclosure</button>
         <button type="button" class="footer-legal-btn" data-legal-open="accessibility">Accessibility &amp; 14-Point Check</button>
-        <button type="button" class="footer-legal-btn" id="open-inquiry-footer">Inquiry Form (Consent)</button>
       </nav>
 
       <!-- Bottom Copyright & Credit Row -->
@@ -2240,7 +2181,7 @@
           <h4>1. Only Necessary Data Collected</h4>
           <ul>
             <li>This website has <strong>no user accounts, no advertising profiles, no analytics trackers, and no background database storing visitor form inputs</strong>.</li>
-            <li>When you voluntarily contact us via WhatsApp, phone, email, or the opt-in Inquiry Form, we ask solely for your <strong>name, tentative event month/city, and coverage category</strong> needed to check date availability and send a custom quote.</li>
+            <li>When you voluntarily contact us via WhatsApp, phone, or email, we ask solely for your <strong>name, tentative event month/city, and coverage category</strong> needed to check date availability and send a custom quote.</li>
           </ul>
           <h4>2. Purpose, Storage &amp; Zero Data Selling</h4>
           <p>Booking inquiry details are used strictly to schedule consultations, confirm ceremony timelines, and deliver contracted photography or cinema. We never sell, rent, or trade client phone numbers or event details to third parties.</p>
@@ -2324,63 +2265,11 @@
           </ul>
           <h4>14-Point Legal &amp; Compliance Protections Covered</h4>
           <ul>
-            <li>1. Privacy Policy (DPDP Act 2023) · 2. Terms &amp; Conditions · 3. Cookie Policy · 4. Interactive Cookie Consent &amp; Settings · 5. Refund &amp; Rescheduling Policy · 6. Explicit Unchecked Inquiry Form Consent · 7. Data Minimization (Only Necessary Fields) · 8. Third-Party Services &amp; Zero Hidden Iframes · 9. WCAG Accessibility &amp; Keyboard Controls · 10. Image Copyright &amp; Stock Attribution · 11. Quote / Color Accuracy Disclaimer · 12. 48-Hour Photo / Minor Takedown Mechanism · 13. HTTPS Security Headers &amp; <code>rel="noopener noreferrer"</code> · 14. Rewa, MP Grievance Contact &amp; Jurisdiction.</li>
+            <li>1. Privacy Policy (DPDP Act 2023) · 2. Terms &amp; Conditions · 3. Cookie Policy · 4. Interactive Cookie Consent &amp; Settings · 5. Refund &amp; Rescheduling Policy · 6. Direct-Contact Consent (Zero On-Page Forms) · 7. Data Minimization (Only Necessary Details) · 8. Third-Party Services &amp; Zero Hidden Iframes · 9. WCAG Accessibility &amp; Keyboard Controls · 10. Image Copyright &amp; Stock Attribution · 11. Quote / Color Accuracy Disclaimer · 12. 48-Hour Photo / Minor Takedown Mechanism · 13. HTTPS Security Headers &amp; <code>rel="noopener noreferrer"</code> · 14. Rewa, MP Grievance Contact &amp; Jurisdiction.</li>
           </ul>
           <h4>Grievance &amp; Accessibility Contact</h4>
           <p>Owner / Grievance Desk: Babla Studio®, Rewa, MP · Email: <a href="mailto:rock.babla08@gmail.com" style="text-decoration:underline;color:var(--accent);">rock.babla08@gmail.com</a> · Phone: <a href="tel:+919713197312" style="text-decoration:underline;color:var(--accent);">+91 97131 97312</a>.</p>
         </section>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       12. MINIMAL-DATA BOOKING INQUIRY MODAL WITH EXPLICIT CONSENT
-       ======================================================================== -->
-  <div id="inquiry-modal"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="inquiry-modal-title"
-       class="compliance-modal">
-    <div class="compliance-dialog" style="max-width: 520px;">
-      <div class="compliance-head">
-        <h2 id="inquiry-modal-title" class="compliance-head-title">Minimal Inquiry (With Consent)</h2>
-        <button type="button" id="inquiry-close-btn" class="compliance-close">Close [ESC]</button>
-      </div>
-      <div class="legal-body">
-        <p class="legal-meta" style="margin-bottom: 12px;">Data Minimization: No server storage · Only needed booking details</p>
-        <form id="booking-inquiry-form" class="inquiry-form" novalidate>
-          <div class="inq-field">
-            <label for="inq-name">Your Name <span aria-hidden="true">*</span></label>
-            <input id="inq-name" name="name" type="text" required autocomplete="name" placeholder="e.g. Aarav & Ananya" />
-          </div>
-          <div class="inq-field">
-            <label for="inq-event">Event Month &amp; City <span aria-hidden="true">*</span></label>
-            <input id="inq-event" name="event" type="text" required placeholder="e.g. November 2026 · Rewa / Udaipur" />
-          </div>
-          <div class="inq-field">
-            <label for="inq-service">Coverage Needed <span aria-hidden="true">*</span></label>
-            <select id="inq-service" name="service" required>
-              <option value="Full Wedding Photography & 4K Cinema">Full Wedding Photography &amp; 4K Cinema</option>
-              <option value="Pre-Wedding Shoot">Pre-Wedding Shoot</option>
-              <option value="Haldi & Mehendi Coverage">Haldi &amp; Mehendi Coverage</option>
-              <option value="Baby Shoot & Newborn">Baby Shoot &amp; Newborn</option>
-              <option value="Maternity Shoot">Maternity Shoot</option>
-              <option value="Destination Wedding">Destination Wedding</option>
-            </select>
-          </div>
-          <label class="inq-consent-row">
-            <input id="inq-consent" name="consent" type="checkbox" required />
-            <span>
-              I agree to Babla Studio®’s
-              <button type="button" id="inq-open-privacy" style="background:none;border:none;padding:0;color:var(--accent);text-decoration:underline;font-size:inherit;font-weight:600;">Privacy Policy</button>
-              and
-              <button type="button" id="inq-open-terms" style="background:none;border:none;padding:0;color:var(--accent);text-decoration:underline;font-size:inherit;font-weight:600;">Terms</button>,
-              and consent to sharing only these details via WhatsApp to check date availability.
-            </span>
-          </label>
-          <p id="inq-error" role="alert" style="margin:0;color:var(--accent);font-size:12.5px;display:none;"></p>
-          <button type="submit" class="inq-submit-btn">Continue to WhatsApp With Details →</button>
-        </form>
       </div>
     </div>
   </div>
@@ -2682,7 +2571,7 @@
       }
 
       // ----------------------------------------------------------------------
-      // 8. Cookie Consent Banner, Legal Hub & Minimal-Data Inquiry Consent
+      // 8. Cookie Consent Banner & Legal Hub
       // ----------------------------------------------------------------------
       const CONSENT_KEY = 'babla_cookie_consent';
       const cookieBanner = document.getElementById('cookie-banner');
@@ -2791,96 +2680,9 @@
         });
       }
 
-      const inquiryModal = document.getElementById('inquiry-modal');
-      const inquiryCloseBtn = document.getElementById('inquiry-close-btn');
-      const inquiryForm = document.getElementById('booking-inquiry-form');
-      const inqError = document.getElementById('inq-error');
-      const inqOpenFaq = document.getElementById('open-inquiry-faq');
-      const inqOpenFooter = document.getElementById('open-inquiry-footer');
-      const inqOpenPrivacy = document.getElementById('inq-open-privacy');
-      const inqOpenTerms = document.getElementById('inq-open-terms');
-
-      function openInquiryModal() {
-        if (!inquiryModal) return;
-        lastFocusedEl = document.activeElement;
-        if (inqError) {
-          inqError.style.display = 'none';
-          inqError.textContent = '';
-        }
-        inquiryModal.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-        const firstInput = document.getElementById('inq-name');
-        if (firstInput) firstInput.focus();
-      }
-
-      function closeInquiryModal() {
-        if (!inquiryModal) return;
-        inquiryModal.classList.remove('is-open');
-        document.body.style.overflow = '';
-        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-          lastFocusedEl.focus();
-          lastFocusedEl = null;
-        }
-      }
-
-      if (inqOpenFaq) inqOpenFaq.addEventListener('click', openInquiryModal);
-      if (inqOpenFooter) inqOpenFooter.addEventListener('click', openInquiryModal);
-      if (inquiryCloseBtn) inquiryCloseBtn.addEventListener('click', closeInquiryModal);
-      if (inquiryModal) {
-        inquiryModal.addEventListener('click', (e) => {
-          if (e.target === inquiryModal) closeInquiryModal();
-        });
-      }
-      if (inqOpenPrivacy) {
-        inqOpenPrivacy.addEventListener('click', () => {
-          closeInquiryModal();
-          openLegalModal('privacy');
-        });
-      }
-      if (inqOpenTerms) {
-        inqOpenTerms.addEventListener('click', () => {
-          closeInquiryModal();
-          openLegalModal('terms');
-        });
-      }
-
-      if (inquiryForm) {
-        inquiryForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = (document.getElementById('inq-name')?.value || '').trim();
-          const eventInfo = (document.getElementById('inq-event')?.value || '').trim();
-          const service = (document.getElementById('inq-service')?.value || '').trim();
-          const consented = Boolean(document.getElementById('inq-consent')?.checked);
-
-          if (!name || !eventInfo) {
-            if (inqError) {
-              inqError.textContent = 'Please enter your name and tentative event month & city.';
-              inqError.style.display = 'block';
-            }
-            return;
-          }
-          if (!consented) {
-            if (inqError) {
-              inqError.textContent = 'Please check the consent box before continuing to WhatsApp.';
-              inqError.style.display = 'block';
-            }
-            return;
-          }
-
-          if (inqError) inqError.style.display = 'none';
-          const text = encodeURIComponent(
-            `Hi Babla Studio, my name is ${name}. I'd like to inquire about "${service}" for ${eventInfo}. (I agree to the Privacy Policy & Terms.)`,
-          );
-          window.open(`https://wa.me/919713197312?text=${text}`, '_blank', 'noopener,noreferrer');
-          inquiryForm.reset();
-          closeInquiryModal();
-        });
-      }
-
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if (legalModal && legalModal.classList.contains('is-open')) closeLegalModal();
-        if (inquiryModal && inquiryModal.classList.contains('is-open')) closeInquiryModal();
       });
     })();
   </script>
