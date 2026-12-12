@@ -9,10 +9,11 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F5F4' font-family='Arial,sans-serif' font-weight='700' font-size='30'%3EBS%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Inter, Inter Tight & Space Mono -->
+  <!-- Google Fonts: Inter, Inter Tight & Space Mono (non-blocking load) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="/assets/vendor/Shery.css" />
 
   <style>
@@ -1877,7 +1878,7 @@
             </div>
             <div class="service-inline-drawer">
               <div class="service-inline-card">
-                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Royal Indian Wedding" />
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" loading="lazy" decoding="async" alt="Royal Indian Wedding" />
                 <a href="https://wa.me/919713197312?text=Hi%20Babla%20Studio%2C%20I%27d%20like%20to%20inquire%20about%20Royal%20Indian%20Wedding%20coverage."
                    target="_blank" rel="noopener noreferrer" class="service-wa-pill">Book Royal Wedding on WhatsApp →</a>
               </div>
@@ -2341,7 +2342,7 @@
           <ul>
             <li>Skip-to-main-content navigation link, semantic HTML5 landmarks, and verified text contrast ratios.</li>
             <li>Full keyboard support (<code>Tab</code>, <code>Enter</code>, <code>Space</code>, <code>ArrowLeft</code>/<code>ArrowRight</code> in Work viewer, <code>Escape</code> on dialogs, visible focus outlines, and interactive Services accordion buttons).</li>
-            <li>Respects <code>prefers-reduced-motion: reduce</code> (automatically disabling WebGL shaders and scroll-triggered character motion when enabled) alongside descriptive alternative text on all portfolio photography.</li>
+            <li>Respects <code>prefers-reduced-motion: reduce</code> (switching WebGL image shaders to hover-only trigger and toning down displacement) alongside descriptive alternative text on all portfolio photography.</li>
           </ul>
           <h4>14-Point Legal &amp; Compliance Protections Covered</h4>
           <ul>
@@ -2655,7 +2656,7 @@
         document.fonts.ready.then(fitFooterWordmark);
       }
       if ('ResizeObserver' in window && footerWordmark && footerWordmark.parentElement) {
-        const ro = new ResizeObserver(fitFooterWordmark);
+        const ro = new ResizeObserver(() => window.requestAnimationFrame(fitFooterWordmark));
         ro.observe(footerWordmark.parentElement);
       } else {
         window.addEventListener('resize', fitFooterWordmark, { passive: true });
@@ -2841,9 +2842,14 @@
         });
       }
 
+      let sheryBooted = false;
       function initSheryEffects() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (sheryBooted) return;
+        sheryBooted = true;
         if (typeof window.Shery === 'undefined') return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const mouseMode = reducedMotion ? 1 : 0;
 
         try {
           if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
@@ -2852,14 +2858,17 @@
 
           window.Shery.textAnimate('.shery-rise', {
             style: 1,
-            y: 16,
-            delay: 0.025,
-            duration: 0.8,
+            y: reducedMotion ? 0 : 16,
+            delay: reducedMotion ? 0.005 : 0.025,
+            duration: reducedMotion ? 0.25 : 0.8,
             ease: 'cubic-bezier(0.23, 1, 0.320, 1)',
           });
           groupSheryRiseWords();
           if (typeof window.ScrollTrigger !== 'undefined') {
             window.ScrollTrigger.refresh();
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(() => window.ScrollTrigger.refresh());
+            }
           }
         } catch (err) {
           console.error('Shery textAnimate skipped:', err);
@@ -2906,7 +2915,7 @@
                 mode: { value: -3 },
                 distortion: { value: true },
                 quality: { value: 4 },
-                onMouse: { value: 0 },
+                onMouse: { value: mouseMode },
                 shapeRadius: { value: 0.025 },
                 shapeEdgeSoftness: { value: 0.02 },
                 zindex: { value: 1 },
@@ -2919,7 +2928,7 @@
               config: {
                 a: { value: 2 },
                 b: { value: 0.75 },
-                onMouse: { value: 0 },
+                onMouse: { value: mouseMode },
                 shapeRadius: { value: 0.025 },
                 shapeEdgeSoftness: { value: 0.02 },
                 zindex: { value: 1 },
@@ -2934,7 +2943,7 @@
                 distortionAmount: { value: 3.2 },
                 scale: { value: 36 },
                 speed: { value: 0.79 },
-                onMouse: { value: 0 },
+                onMouse: { value: mouseMode },
                 shapeRadius: { value: 0.025 },
                 shapeEdgeSoftness: { value: 0.02 },
                 zindex: { value: 1 },
@@ -2946,10 +2955,10 @@
         });
       }
 
-      if (document.readyState === 'complete') {
-        initSheryEffects();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSheryEffects, { once: true });
       } else {
-        window.addEventListener('load', initSheryEffects, { once: true });
+        initSheryEffects();
       }
     })();
   </script>
