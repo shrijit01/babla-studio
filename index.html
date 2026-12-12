@@ -9,10 +9,10 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F5F4' font-family='Arial,sans-serif' font-weight='700' font-size='30'%3EBS%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Inter, Inter Tight, Space Mono & Caveat -->
+  <!-- Google Fonts: Inter, Inter Tight & Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter+Tight:wght@600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
@@ -319,70 +319,30 @@
     }
 
     /* ==========================================================================
-       3. MONUMENTAL HERO SECTION (#top)
+       3. EDITORIAL HERO SECTION (#top) — CLEAN STATIC 10K EDITION
        ========================================================================== */
     .hero-section {
-      position: relative;
-      min-height: clamp(600px, 86vh, 880px);
-      display: flex;
-      flex-direction: column;
-      padding-top: clamp(112px, 14vh, 152px);
-      padding-bottom: clamp(44px, 5.5vh, 72px);
+      padding-top: clamp(104px, 12vw, 144px);
+      padding-bottom: clamp(52px, 7vw, 88px);
       background-color: var(--bg);
       border-bottom: 1px solid var(--line);
-      overflow: hidden;
     }
 
-    .threeui-background.gallery {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .gallery__canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .hero-gallery-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(245, 245, 244, 0.16) 0%,
-        rgba(245, 245, 244, 0) 32%,
-        rgba(245, 245, 244, 0.08) 60%,
-        rgba(245, 245, 244, 0.78) 88%,
-        rgba(245, 245, 244, 0.94) 100%
-      );
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(28px, 5vw, 56px);
+      align-items: center;
     }
 
     .hero-title {
       margin: 0;
       font-family: 'Inter Tight', 'Inter', sans-serif;
       font-weight: 700;
-      font-size: clamp(3.25rem, 9.5vw, 8.75rem);
-      line-height: 0.91;
+      font-size: clamp(3rem, 7.5vw, 6.75rem);
+      line-height: 0.93;
       letter-spacing: -0.045em;
       color: var(--ink);
-      text-shadow: 0 4px 28px rgba(245, 245, 244, 0.96), 0 1px 10px rgba(245, 245, 244, 0.9);
     }
     .hero-title sup {
       font-size: 0.34em;
@@ -393,20 +353,18 @@
 
     .hero-subrow {
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px 40px;
-      margin-top: clamp(48px, 8vh, 96px);
-      padding-top: clamp(20px, 2.8vw, 30px);
-      border-top: 1px solid rgba(11, 11, 11, 0.14);
+      flex-direction: column;
+      gap: 24px;
+      margin-top: clamp(24px, 3.2vw, 36px);
+      padding-top: clamp(20px, 2.6vw, 28px);
+      border-top: 1px solid var(--line);
     }
 
     .hero-lead {
       margin: 0;
-      max-width: 50ch;
-      font-size: clamp(16px, 1.55vw, 19px);
-      line-height: 1.55;
+      max-width: 48ch;
+      font-size: clamp(16px, 1.45vw, 18.5px);
+      line-height: 1.58;
       color: rgba(11, 11, 11, 0.84);
       letter-spacing: -0.01em;
     }
@@ -415,23 +373,54 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px 22px;
+      gap: 14px 22px;
       font-size: 14px;
     }
 
-    /* ==========================================================================
-       4. SELECTED WORK (#work) — SEAMLESS 3D CYLINDRICAL CURVED CAROUSEL
-       ========================================================================== */
-    .cylindrical-work-section {
-      position: relative;
-      z-index: 1;
-      isolation: isolate;
+    .hero-figure {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+    }
+    .hero-figure img {
       width: 100%;
-      padding: clamp(56px, 8vw, 112px) 0;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+    .hero-figure-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-figure {
+        max-width: 420px;
+      }
+    }
+
+    /* ==========================================================================
+       4. SELECTED WORK (#work) — CLEAN RESPONSIVE 6-PHOTO GRID
+       ========================================================================== */
+    .work-section {
+      width: 100%;
+      padding: clamp(56px, 8vw, 104px) 0;
       background-color: var(--bg);
       color: var(--ink);
       border-bottom: 1px solid var(--line);
-      overflow: hidden;
     }
 
     .work-header-row {
@@ -444,65 +433,14 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .cyl-intro-block {
-      position: relative;
-      max-width: 820px;
+    .work-intro-block {
+      max-width: 760px;
       margin: 0 auto;
-      padding: 40px var(--pad-x) 0;
+      padding: 36px var(--pad-x) 28px;
       text-align: center;
     }
 
-    .cyl-script {
-      font-family: 'Caveat', cursive;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-
-    .cyl-doodle-left {
-      position: absolute;
-      left: 16px;
-      top: 56px;
-      font-size: 30px;
-      line-height: 1;
-      color: var(--accent);
-      transform: rotate(-12deg);
-      user-select: none;
-    }
-
-    .cyl-doodle-right {
-      position: absolute;
-      right: 12px;
-      top: 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-      user-select: none;
-    }
-    .cyl-doodle-right span {
-      font-size: 22px;
-      line-height: 1.05;
-      color: var(--ink);
-      transform: rotate(3deg);
-      white-space: nowrap;
-    }
-
-    @keyframes cylDashFlow {
-      to { stroke-dashoffset: -24; }
-    }
-    .cyl-arrow-path {
-      stroke-dasharray: 5 4;
-      animation: cylDashFlow 1.6s linear infinite;
-    }
-
-    @media (max-width: 900px) {
-      .cyl-doodle-left,
-      .cyl-doodle-right {
-        display: none;
-      }
-    }
-
-    .cyl-trust-pill {
+    .work-trust-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -514,155 +452,114 @@
       font-size: 12.5px;
       font-weight: 500;
       letter-spacing: -0.01em;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .cyl-trust-dot {
+    .work-trust-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background-color: var(--accent);
     }
 
-    .cyl-headline {
-      margin: 0 auto 14px;
+    .work-headline {
+      margin: 0 auto 12px;
       font-family: 'Inter Tight', 'Inter', sans-serif;
       font-weight: 700;
-      font-size: clamp(2rem, 5vw, 4.1rem);
-      line-height: 0.98;
+      font-size: clamp(2rem, 4.6vw, 3.75rem);
+      line-height: 1;
       letter-spacing: -0.035em;
       color: var(--ink);
     }
 
-    .cyl-subhead {
+    .work-subhead {
       margin: 0 auto;
       max-width: 54ch;
-      font-size: clamp(14px, 1.4vw, 16px);
+      font-size: clamp(14px, 1.35vw, 16px);
       line-height: 1.6;
       color: var(--mute);
     }
 
-    /* Explicit-Height Stage: 380px desktop / 270px mobile */
-    .cyl-stage {
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 24px);
+      margin-bottom: 36px;
+    }
+
+    .work-card {
       position: relative;
-      isolation: isolate;
+      display: block;
       width: 100%;
-      height: 380px;
-      margin: 34px 0 36px;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: pan-y;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
       overflow: hidden;
-      background-color: var(--bg);
+      background-color: var(--surface);
+      text-align: left;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
     }
-    .cyl-stage.is-dragging {
-      cursor: grabbing;
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(11, 11, 11, 0.35);
     }
-
-    @media (max-width: 820px) {
-      .cyl-stage {
-        height: 270px;
-        margin: 24px 0 28px;
-      }
-    }
-
-    .cyl-track {
-      position: relative;
+    .work-card-media {
       width: 100%;
-      height: 100%;
-    }
-
-    .cyl-card {
-      position: absolute;
-      top: 0;
-      left: 0;
-      will-change: transform, clip-path;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
       background-color: #1F1E1C;
-      overflow: hidden;
-      box-shadow: 0 20px 38px -18px rgba(11, 11, 11, 0.25);
-      transform-origin: top left;
     }
-
-    .cyl-card img {
+    .work-card-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
-      display: block;
-      pointer-events: none;
+      transition: transform 0.35s var(--ease);
     }
-
-    .cyl-card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(11, 11, 11, 0.02) 0%, rgba(11, 11, 11, 0.05) 55%, rgba(11, 11, 11, 0.78) 100%);
-      pointer-events: none;
+    .work-card:hover .work-card-media img {
+      transform: scale(1.03);
     }
-
-    /* Strictly horizontal bottom title badge — zero rotation, zero skew, zero Reel chips */
-    .cyl-glass-badge {
-      position: absolute;
-      left: 12px;
-      bottom: 14px;
-      z-index: 3;
-      display: inline-flex;
+    .work-card-meta {
+      display: flex;
       align-items: center;
-      max-width: calc(100% - 24px);
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(15, 15, 15, 0.58);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .work-card-title {
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .work-card-idx {
+      font-family: 'Space Mono', monospace;
       font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      pointer-events: none;
-      transform: none !important;
+      color: var(--mute);
     }
 
-    @media (max-width: 820px) {
-      .cyl-glass-badge {
-        left: 9px;
-        bottom: 10px;
-        max-width: calc(100% - 18px);
-        padding: 4px 8px;
-        font-size: 9.5px;
+    @media (max-width: 900px) {
+      .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 520px) {
+      .work-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    /* Dashed-Ring Pill CTA Row */
-    .cyl-cta-wrap {
+    .work-cta-wrap {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: center;
-      gap: 16px;
-      padding: 0 var(--pad-x);
     }
-
-    .cyl-cta-ring {
-      display: inline-flex;
-      padding: 5px;
-      border-radius: 999px;
-      border: 1.5px dashed rgba(11, 11, 11, 0.34);
-      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
-    }
-    .cyl-cta-ring:hover {
-      border-color: var(--ink);
-      transform: translateY(-1px);
-    }
-
-    .cyl-cta-btn {
+    .work-cta-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 26px;
+      padding: 13px 28px;
       border-radius: 999px;
       background-color: var(--ink);
       color: var(--bg);
@@ -671,18 +568,8 @@
       letter-spacing: -0.01em;
       transition: background-color 0.25s var(--ease);
     }
-    .cyl-cta-btn:hover {
+    .work-cta-btn:hover {
       background-color: var(--accent);
-    }
-
-    .cyl-cta-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 22px;
-      line-height: 1;
-      color: var(--ink);
-      user-select: none;
     }
 
     /* ==========================================================================
@@ -909,39 +796,6 @@
     }
     .service-wa-pill:hover {
       background-color: var(--accent);
-    }
-
-    /* Desktop Cursor-Following Floating Preview Card */
-    #service-cursor-preview {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 250px;
-      aspect-ratio: 3 / 4;
-      pointer-events: none;
-      z-index: 45;
-      border-radius: 10px;
-      overflow: hidden;
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.92);
-      transition: opacity 0.22s var(--ease), transform 0.28s var(--ease);
-      box-shadow: none;
-      border: none;
-      outline: none;
-      background-color: transparent;
-    }
-    #service-cursor-preview.is-active {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-    #service-cursor-preview img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      border: none;
-      outline: none;
     }
 
     /* ==========================================================================
@@ -1803,52 +1657,48 @@
   <main id="main-content" tabindex="-1">
 
     <!-- ======================================================================
-         2. MONUMENTAL HERO SECTION (#top)
+         2. EDITORIAL HERO SECTION (#top) — 10K STARTER EDITION
          ====================================================================== -->
     <section id="top" class="hero-section">
-      <div
-        id="hero-gallery-bg"
-        class="threeui-background gallery"
-        data-mode="light"
-        aria-hidden="true"
-      >
-        <canvas
-          id="hero-gallery-canvas"
-          class="gallery__canvas"
-          aria-hidden="true"
-        ></canvas>
-      </div>
-      <div class="hero-gallery-scrim" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Babla Studio<sup>®</sup></h1>
 
-      <div class="container hero-content">
-        <h1 class="hero-title">Babla Studio<sup>®</sup></h1>
+          <div class="hero-subrow">
+            <p class="hero-lead">
+              Twenty years of timeless wedding photography and 4K cinema crafted in Rewa, Madhya Pradesh and across Pan-India — preserving sacred rituals, unscripted family emotion, and milestone portraits with editorial restraint.
+            </p>
 
-        <div class="hero-subrow">
-          <p class="hero-lead">
-            Twenty years of timeless wedding photography and 4K cinema crafted in Rewa, Madhya Pradesh and across Pan-India — preserving sacred rituals, unscripted family emotion, and milestone portraits with editorial restraint.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#work" class="porta-link">
-              <span class="paren paren-l">(</span><span>See Selected Work ↓</span><span class="paren paren-r">)</span>
-            </a>
-            <a href="https://wa.me/919713197312?text=Hi%20Babla%20Studio%2C%20I%27d%20like%20to%20inquire%20about%20wedding%20photography%20%26%20cinema."
-               target="_blank" rel="noopener noreferrer"
-               class="porta-link">
-              <span class="paren paren-l">(</span><span>Book on WhatsApp</span><span class="paren paren-r">)</span>
-            </a>
-            <a href="tel:+919713197312" class="porta-link">
-              <span class="paren paren-l">(</span><span>Call +91 97131 97312</span><span class="paren paren-r">)</span>
-            </a>
+            <div class="hero-actions">
+              <a href="#work" class="porta-link">
+                <span class="paren paren-l">(</span><span>See Selected Work ↓</span><span class="paren paren-r">)</span>
+              </a>
+              <a href="https://wa.me/919713197312?text=Hi%20Babla%20Studio%2C%20I%27d%20like%20to%20inquire%20about%20wedding%20photography%20%26%20cinema."
+                 target="_blank" rel="noopener noreferrer"
+                 class="porta-link">
+                <span class="paren paren-l">(</span><span>Book on WhatsApp</span><span class="paren paren-r">)</span>
+              </a>
+              <a href="tel:+919713197312" class="porta-link">
+                <span class="paren paren-l">(</span><span>Call +91 97131 97312</span><span class="paren paren-r">)</span>
+              </a>
+            </div>
           </div>
         </div>
+
+        <figure class="hero-figure">
+          <img src="/assets/prewedding.jpg" alt="Babla Studio Pre-Wedding Couple Portrait" />
+          <figcaption class="hero-figure-cap">
+            <span>Rewa · Madhya Pradesh</span>
+            <span>Est. 20+ Years</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- ======================================================================
-         3. SELECTED WORK (#work) — SEAMLESS 3D CYLINDRICAL CURVED CAROUSEL
+         3. SELECTED WORK (#work) — CLEAN RESPONSIVE 6-PHOTO GRID
          ====================================================================== -->
-    <section id="work" class="cylindrical-work-section">
+    <section id="work" class="work-section">
       <div class="container">
         <div class="work-header-row">
           <div>
@@ -1859,57 +1709,32 @@
             <span class="paren paren-l">(</span><span>@bablastudio ↗</span><span class="paren paren-r">)</span>
           </a>
         </div>
-      </div>
 
-      <!-- Centered Intro Block & Caveat Margin Doodles -->
-      <div class="cyl-intro-block">
-        <span aria-hidden="true" class="cyl-script cyl-doodle-left">//</span>
+        <div class="work-intro-block">
+          <div class="work-trust-pill">
+            <span class="work-trust-dot"></span>
+            <span>Trusted by 500+ Wedding Families Across India</span>
+          </div>
 
-        <div aria-hidden="true" class="cyl-doodle-right">
-          <span class="cyl-script">Drag or tap any frame to inspect</span>
-          <svg width="64" height="54" viewBox="0 0 72 64" fill="none" style="color: var(--accent); margin-top: 4px;">
-            <path class="cyl-arrow-path" d="M14 4 C 44 10, 56 30, 44 54" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <path d="M38 47 L 44 56 L 52 49" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <h3 class="work-headline">
+            Every Ritual, Framed Like Timeless Cinema.
+          </h3>
+
+          <p class="work-subhead">
+            From intimate pre-wedding mornings and bridal Mehendi to royal mandap vows, newborn baby portraits, maternity, and destination celebrations.
+          </p>
         </div>
 
-        <div class="cyl-trust-pill">
-          <span class="cyl-trust-dot"></span>
-          <span>Trusted by 500+ Wedding Families Across India</span>
-        </div>
+        <div id="work-grid" class="work-grid" role="region" aria-label="Babla Studio Portfolio Gallery"></div>
 
-        <h3 class="cyl-headline">
-          Every Ritual, Framed<br />Like Timeless Cinema.
-        </h3>
-
-        <p class="cyl-subhead">
-          From intimate pre-wedding mornings and bridal Mehendi to royal mandap vows, newborn baby portraits, and maternity sessions.
-        </p>
-      </div>
-
-      <!-- 3D Cylindrical Curved Carousel Stage (380px desktop / 270px mobile) -->
-      <div id="cyl-stage" class="cyl-stage" role="region" aria-label="Babla Studio 3D Cylindrical Curved Carousel">
-        <div id="cyl-track" class="cyl-track"></div>
-      </div>
-
-      <!-- Bottom Dashed-Ring Pill CTA + Caveat Note -->
-      <div class="cyl-cta-wrap">
-        <div class="cyl-cta-ring">
+        <div class="work-cta-wrap">
           <a href="https://wa.me/919713197312?text=Hi%20Babla%20Studio%2C%20I%27d%20like%20to%20check%20wedding%20date%20availability."
              target="_blank" rel="noopener noreferrer"
-             class="cyl-cta-btn">
+             class="work-cta-btn">
             <span style="opacity:0.65;">(</span>
             <span>Book Now →</span>
             <span style="opacity:0.65;">)</span>
           </a>
-        </div>
-
-        <div class="cyl-cta-note cyl-script">
-          <svg width="32" height="18" viewBox="0 0 36 20" fill="none" aria-hidden="true" style="color: var(--accent);">
-            <path d="M34 10 C 22 4, 12 14, 4 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M9 6 L 3 10 L 9 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Takes 30 sec · Check dates</span>
         </div>
       </div>
     </section>
@@ -2326,11 +2151,6 @@
     </svg>
   </a>
 
-  <!-- Desktop Cursor-Following Floating Preview Card -->
-  <div id="service-cursor-preview" aria-hidden="true">
-    <img id="service-cursor-img" src="" alt="" />
-  </div>
-
   <!-- ========================================================================
        9. KEYBOARD-NAVIGABLE LIGHTBOX MODAL
        ======================================================================== -->
@@ -2342,7 +2162,7 @@
     <div class="lightbox-inner">
       <div class="lb-top">
         <div>
-          <span id="lb-counter">01 / 10</span>
+          <span id="lb-counter">01 / 06</span>
           <span style="opacity:0.4; margin:0 8px;">·</span>
           <span id="lb-tag">PRE-WEDDING SHOOT</span>
         </div>
@@ -2501,9 +2321,9 @@
           <p class="legal-meta">External Services &amp; Embed Disclosure</p>
           <h3>Third-Party Services, Fonts &amp; Outbound Links</h3>
           <ul>
-            <li><strong>Zero Embedded Tracking Iframes:</strong> No hidden social widgets, Google Maps iframes, YouTube tracking frames, or external chat scripts run inside this website. All 3D WebGL library code (Three.js) and primary portfolio photos are served locally over HTTPS.</li>
+            <li><strong>Zero Embedded Tracking Iframes:</strong> No hidden social widgets, Google Maps iframes, YouTube tracking frames, or external chat scripts run inside this website. All gallery photography (<code>/assets/*</code>) is served locally over HTTPS.</li>
             <li><strong>Typography CDN:</strong> Stylesheets link to Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) for display typography with system sans-serif fallbacks.</li>
-            <li><strong>Supplementary Portfolio CDN:</strong> Editorial wedding frames outside Babla Studio’s direct uploads load from Unsplash CDN (<code>images.unsplash.com</code>).</li>
+            <li><strong>Supplementary Service Image CDN:</strong> One editorial illustration frame inside Services (Royal Indian Wedding) loads from Unsplash CDN (<code>images.unsplash.com</code>).</li>
             <li><strong>User-Initiated Outbound Links:</strong> Clicking WhatsApp (<code>wa.me</code>), Instagram (<code>instagram.com</code>), Google Maps, or developer credit links opens external services under their own privacy policies with <code>rel="noopener noreferrer"</code> and <code>strict-origin-when-cross-origin</code> protection.</li>
           </ul>
         </section>
@@ -2516,7 +2336,7 @@
           <ul>
             <li>Skip-to-main-content navigation link, semantic HTML5 landmarks, and verified text contrast ratios.</li>
             <li>Full keyboard support (<code>Tab</code>, <code>Enter</code>, <code>Space</code>, <code>ArrowLeft</code>/<code>ArrowRight</code> in Work viewer, <code>Escape</code> on dialogs, visible focus outlines, and interactive Services accordion buttons).</li>
-            <li>Respectful motion pacing (<code>prefers-reduced-motion</code> softens Hero 3D rotation speed cleanly) and alternative text on all portfolio photography.</li>
+            <li>Lightweight static layout with zero heavy 3D motion triggers and descriptive alternative text on all portfolio photography.</li>
           </ul>
           <h4>14-Point Legal &amp; Compliance Protections Covered</h4>
           <ul>
@@ -2633,9 +2453,9 @@
       });
 
       // ----------------------------------------------------------------------
-      // 2. Selected Work Dataset (10 Indian Wedding & Milestone Cards)
+      // 2. Selected Work Dataset (6 Studio Portfolio Photos)
       // ----------------------------------------------------------------------
-      const CAROUSEL_ITEMS = [
+      const GALLERY_ITEMS = [
         {
           label: 'Pre-Wedding Shoot',
           desc: 'Intimate pre-wedding portraits bathed in warm golden-hour light, capturing unscripted movement and timeless chemistry before the vows.',
@@ -2655,12 +2475,6 @@
           fallback: '/assets/mehendi.jpg'
         },
         {
-          label: 'Royal Indian Wedding',
-          desc: 'Sacred mandap vows, floral canopies, and emotional family blessings documented with multi-camera 4K cinema precision.',
-          img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85',
-          fallback: FALLBACK_IMG
-        },
-        {
           label: 'Baby Shoot & Newborn',
           desc: 'Gentle newborn and milestone portraits paced around your baby’s comfort with soft natural studio light and heirloom warmth.',
           img: '/assets/baby-newborn.jpg',
@@ -2677,45 +2491,27 @@
           desc: 'Multi-day destination celebrations filmed across heritage forts, lakeside palaces, and sweeping 4K aerial vistas.',
           img: '/assets/destination.jpg',
           fallback: '/assets/destination.jpg'
-        },
-        {
-          label: 'Bridal Couture & Portraits',
-          desc: 'Editorial solo bridal portraiture highlighting hand-embroidered crimson lehengas and heirloom kundan jewellery.',
-          img: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=85',
-          fallback: FALLBACK_IMG
-        },
-        {
-          label: 'Sangeet & Baraat',
-          desc: 'High-energy family performances, grand baraat processions, and vibrant wedding celebrations framed with cinema motion.',
-          img: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85',
-          fallback: FALLBACK_IMG
-        },
-        {
-          label: 'Engagement & Ring Ceremony',
-          desc: 'Intimate ring-exchange and romantic couple portraits marking the beginning of a lifelong journey together.',
-          img: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=85',
-          fallback: FALLBACK_IMG
         }
       ];
 
       // ----------------------------------------------------------------------
-      // 3. Leftward 3D Cylindrical Curved Carousel (Equal Gaps, 24-Point Polygon, Horizontal Badges)
+      // 3. Clean Responsive Portfolio Grid (10k Starter Edition)
       // ----------------------------------------------------------------------
-      const cylStage = document.getElementById('cyl-stage');
-      const cylTrack = document.getElementById('cyl-track');
+      const workGrid = document.getElementById('work-grid');
+      if (workGrid) {
+        GALLERY_ITEMS.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'work-card';
+          btn.setAttribute('aria-label', `View ${item.label}`);
 
-      if (cylStage && cylTrack) {
-        const cards = CAROUSEL_ITEMS.map((item, idx) => {
-          const card = document.createElement('article');
-          card.className = 'cyl-card';
-          card.setAttribute('role', 'button');
-          card.setAttribute('tabindex', '0');
-          card.setAttribute('aria-label', `View ${item.label}`);
+          const media = document.createElement('div');
+          media.className = 'work-card-media';
 
           const img = document.createElement('img');
           img.src = item.img;
           img.alt = item.label;
-          img.loading = 'eager';
+          img.loading = idx < 3 ? 'eager' : 'lazy';
           img.decoding = 'async';
           img.onerror = function () {
             if (this.src !== resolveImgUrl(item.fallback)) {
@@ -2724,228 +2520,26 @@
               this.src = FALLBACK_IMG;
             }
           };
+          media.appendChild(img);
 
-          const overlay = document.createElement('div');
-          overlay.className = 'cyl-card-overlay';
+          const meta = document.createElement('div');
+          meta.className = 'work-card-meta';
 
-          const badge = document.createElement('div');
-          badge.className = 'cyl-glass-badge';
-          badge.textContent = item.label;
+          const title = document.createElement('span');
+          title.className = 'work-card-title';
+          title.textContent = item.label;
 
-          card.appendChild(img);
-          card.appendChild(overlay);
-          card.appendChild(badge);
-          cylTrack.appendChild(card);
+          const count = document.createElement('span');
+          count.className = 'work-card-idx';
+          count.textContent = String(idx + 1).padStart(2, '0');
 
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openLightbox(idx);
-            }
-          });
-
-          return { el: card, badgeEl: badge, index: idx };
+          meta.appendChild(title);
+          meta.appendChild(count);
+          btn.appendChild(media);
+          btn.appendChild(meta);
+          btn.addEventListener('click', () => openLightbox(idx));
+          workGrid.appendChild(btn);
         });
-
-        function buildRoundedQuadPolygon(w, h, yTL, yTR, yBR, yBL, r) {
-          const rad = Math.max(2, Math.min(r, w * 0.22, (yBL - yTL) * 0.22, (yBR - yTR) * 0.22));
-          const slopeT = (yTR - yTL) / w;
-          const slopeB = (yBR - yBL) / w;
-          const pts = [];
-
-          function addCorner(p0x, p0y, cx, cy, p2x, p2y) {
-            for (let s = 0; s <= 5; s++) {
-              const t = s / 5;
-              const inv = 1 - t;
-              const px = inv * inv * p0x + 2 * inv * t * cx + t * t * p2x;
-              const py = inv * inv * p0y + 2 * inv * t * cy + t * t * p2y;
-              pts.push(`${px.toFixed(1)}px ${py.toFixed(1)}px`);
-            }
-          }
-
-          addCorner(0, yTL + rad, 0, yTL, rad, yTL + slopeT * rad);
-          addCorner(w - rad, yTR - slopeT * rad, w, yTR, w, yTR + rad);
-          addCorner(w, yBR - rad, w, yBR, w - rad, yBR - slopeB * rad);
-          addCorner(rad, yBL + slopeB * rad, 0, yBL, 0, yBL - rad);
-
-          return `polygon(${pts.join(', ')})`;
-        }
-
-        let scrollOffset = 0;
-        let velocity = 0;
-        let isDragging = false;
-        let isHovered = false;
-        let dragLastX = 0;
-        let dragTotalDist = 0;
-        let dragDownCard = null;
-        let lastTime = performance.now();
-        const BASE_SPEED = 52; // px/sec continuous leftward auto-scroll
-
-        cylStage.addEventListener('mouseenter', () => { isHovered = true; });
-        cylStage.addEventListener('mouseleave', () => { isHovered = false; });
-
-        cylStage.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0 && e.pointerType === 'mouse') return;
-          isDragging = true;
-          dragLastX = e.clientX;
-          dragTotalDist = 0;
-          velocity = 0;
-          dragDownCard = e.target.closest('.cyl-card');
-          cylStage.classList.add('is-dragging');
-          try { cylStage.setPointerCapture(e.pointerId); } catch (_) {}
-        });
-
-        cylStage.addEventListener('pointermove', (e) => {
-          if (!isDragging) return;
-          const dx = e.clientX - dragLastX;
-          dragLastX = e.clientX;
-          dragTotalDist += Math.abs(dx);
-          scrollOffset -= dx;
-          velocity = -dx * 55;
-        });
-
-        function endDrag(e) {
-          if (!isDragging) return;
-          isDragging = false;
-          cylStage.classList.remove('is-dragging');
-          try { cylStage.releasePointerCapture(e.pointerId); } catch (_) {}
-
-          const clickedCard = dragDownCard;
-          dragDownCard = null;
-
-          if (e.type !== 'pointercancel' && dragTotalDist < 7) {
-            const targetCard = clickedCard || e.target.closest('.cyl-card');
-            if (targetCard) {
-              const found = cards.find((c) => c.el === targetCard);
-              if (found) openLightbox(found.index);
-            }
-          }
-        }
-
-        cylStage.addEventListener('pointerup', endDrag);
-        cylStage.addEventListener('pointercancel', endDrag);
-
-        function updateCarouselFrame(dt) {
-          const stageW = cylStage.clientWidth || window.innerWidth || 1200;
-          const stageH = cylStage.clientHeight || (window.innerWidth <= 820 ? 270 : 380);
-          const isMobile = window.innerWidth <= 820;
-
-          // Center upright 170x280 proportional ratio
-          const centerW = isMobile ? 132 : 170;
-          const centerH = isMobile ? 218 : 280;
-          const GAP = isMobile ? 12 : 16;
-          const halfStage = Math.max(stageW * 0.5, 220);
-
-          function getWidthAtX(x) {
-            const u = Math.min(1.0, Math.abs(x) / halfStage);
-            return centerW * (1 + 0.24 * u * u);
-          }
-
-          const basePitch = centerW + GAP;
-          const totalPhaseW = basePitch * cards.length;
-
-          if (!isDragging && dt > 0) {
-            if (Math.abs(velocity) > 1) {
-              scrollOffset += velocity * dt;
-              velocity *= Math.pow(0.05, dt);
-            } else {
-              velocity = 0;
-              const speed = isHovered ? BASE_SPEED * 0.35 : BASE_SPEED;
-              scrollOffset += speed * dt;
-            }
-          }
-
-          scrollOffset = ((scrollOffset % totalPhaseW) + totalPhaseW) % totalPhaseW;
-
-          const states = cards.map((item, i) => {
-            let raw = i * basePitch - scrollOffset;
-            while (raw < -totalPhaseW / 2) raw += totalPhaseW;
-            while (raw > totalPhaseW / 2) raw -= totalPhaseW;
-            return { item, index: i, raw, x: 0, w: centerW };
-          });
-
-          const ordered = [...states].sort((a, b) => a.raw - b.raw);
-          let anchorIdx = 0;
-          let minAbs = Infinity;
-          ordered.forEach((st, idx) => {
-            if (Math.abs(st.raw) < minAbs) {
-              minAbs = Math.abs(st.raw);
-              anchorIdx = idx;
-            }
-          });
-
-          const anchor = ordered[anchorIdx];
-          anchor.w = getWidthAtX(anchor.raw);
-          anchor.x = anchor.raw * (anchor.w / centerW);
-
-          // Cumulative outward edge-to-edge placement RIGHTWARDS: prev.x + prev.w/2 + GAP + curr.w/2
-          for (let k = anchorIdx + 1; k < ordered.length; k++) {
-            const prev = ordered[k - 1];
-            const curr = ordered[k];
-            const estX = prev.x + prev.w * 0.5 + GAP + centerW * 0.5;
-            curr.w = getWidthAtX(estX);
-            curr.x = prev.x + prev.w * 0.5 + GAP + curr.w * 0.5;
-            curr.w = getWidthAtX(curr.x);
-            curr.x = prev.x + prev.w * 0.5 + GAP + curr.w * 0.5;
-          }
-
-          // Cumulative outward edge-to-edge placement LEFTWARDS: next.x - next.w/2 - GAP - curr.w/2
-          for (let k = anchorIdx - 1; k >= 0; k--) {
-            const next = ordered[k + 1];
-            const curr = ordered[k];
-            const estX = next.x - next.w * 0.5 - GAP - centerW * 0.5;
-            curr.w = getWidthAtX(estX);
-            curr.x = next.x - next.w * 0.5 - GAP - curr.w * 0.5;
-            curr.w = getWidthAtX(curr.x);
-            curr.x = next.x - next.w * 0.5 - GAP - curr.w * 0.5;
-          }
-
-          ordered.forEach((st) => {
-            const u = Math.min(1.0, Math.abs(st.x) / halfStage);
-            const curve = u * u;
-            const cardW = st.w;
-            const innerH = centerH * (1 + 0.14 * curve);
-            const outerH = centerH * (1 + 0.32 * curve);
-
-            const leftH = st.x < 0 ? outerH : innerH;
-            const rightH = st.x > 0 ? outerH : innerH;
-
-            const boxH = Math.max(leftH, rightH);
-            const yTL = (boxH - leftH) * 0.5;
-            const yBL = yTL + leftH;
-            const yTR = (boxH - rightH) * 0.5;
-            const yBR = yTR + rightH;
-
-            const leftPx = stageW * 0.5 + st.x - cardW * 0.5;
-            const topPx = (stageH - boxH) * 0.5;
-            const cornerR = isMobile ? 12 : 16;
-            const polyStr = buildRoundedQuadPolygon(cardW, boxH, yTL, yTR, yBR, yBL, cornerR);
-
-            const minBottomY = Math.min(yBL, yBR);
-            const badgeBottomOffset = Math.max(isMobile ? 10 : 14, boxH - minBottomY + (isMobile ? 8 : 12));
-
-            const el = st.item.el;
-            el.style.width = `${cardW.toFixed(2)}px`;
-            el.style.height = `${boxH.toFixed(2)}px`;
-            el.style.transform = `translate3d(${leftPx.toFixed(2)}px, ${topPx.toFixed(2)}px, 0)`;
-            el.style.clipPath = polyStr;
-            el.style.webkitClipPath = polyStr;
-            el.style.zIndex = String(Math.round(100 - u * 40));
-
-            st.item.badgeEl.style.bottom = `${badgeBottomOffset.toFixed(1)}px`;
-          });
-        }
-
-        // Synchronous initial layout pass on frame 0
-        updateCarouselFrame(0);
-
-        function loop(now) {
-          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-          lastTime = now;
-          updateCarouselFrame(dt);
-          requestAnimationFrame(loop);
-        }
-        requestAnimationFrame(loop);
       }
 
       // ----------------------------------------------------------------------
@@ -2971,9 +2565,9 @@
       }
 
       function renderLightbox(idx) {
-        activeIdx = (idx + CAROUSEL_ITEMS.length) % CAROUSEL_ITEMS.length;
-        const item = CAROUSEL_ITEMS[activeIdx];
-        lbCounter.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(CAROUSEL_ITEMS.length).padStart(2, '0')}`;
+        activeIdx = (idx + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+        const item = GALLERY_ITEMS[activeIdx];
+        lbCounter.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(GALLERY_ITEMS.length).padStart(2, '0')}`;
         lbTag.textContent = item.label.toUpperCase();
         lbTitle.textContent = item.label;
         lbDesc.textContent = item.desc;
@@ -3029,65 +2623,11 @@
       });
 
       // ----------------------------------------------------------------------
-      // 5. Services Desktop Cursor-Following Preview & Inline Click Drawer
+      // 5. Services Inline Accordion Toggle (No Hover Cursor Preview in 10k Tier)
       // ----------------------------------------------------------------------
-      const cursorPreview = document.getElementById('service-cursor-preview');
-      const cursorImg = document.getElementById('service-cursor-img');
       const serviceRows = document.querySelectorAll('.service-row');
-      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-      if (cursorPreview && cursorImg && canHover) {
-        let curX = 0, curY = 0, targetX = 0, targetY = 0, active = false, rafId = 0, currentFallback = FALLBACK_IMG;
-
-        cursorImg.onerror = function () {
-          if (this.src !== resolveImgUrl(currentFallback)) {
-            this.src = currentFallback;
-          } else if (this.src !== resolveImgUrl(FALLBACK_IMG)) {
-            this.src = FALLBACK_IMG;
-          }
-        };
-
-        function animateCursor() {
-          curX += (targetX - curX) * 0.16;
-          curY += (targetY - curY) * 0.16;
-          const rot = Math.max(-5, Math.min(5, (targetX - curX) * 0.04));
-          cursorPreview.style.left = `${curX.toFixed(1)}px`;
-          cursorPreview.style.top = `${curY.toFixed(1)}px`;
-          cursorPreview.style.transform = `translate(-50%, -50%) rotate(${rot.toFixed(2)}deg)`;
-          if (active || Math.abs(targetX - curX) > 0.4) {
-            rafId = requestAnimationFrame(animateCursor);
-          } else {
-            rafId = 0;
-          }
-        }
-
-        serviceRows.forEach((row) => {
-          row.addEventListener('mouseenter', (e) => {
-            const imgUrl = row.getAttribute('data-img');
-            currentFallback = row.getAttribute('data-fallback') || FALLBACK_IMG;
-            if (imgUrl) cursorImg.src = imgUrl;
-            if (!active) {
-              curX = targetX = e.clientX + 165;
-              curY = targetY = e.clientY;
-            }
-            active = true;
-            cursorPreview.classList.add('is-active');
-            if (!rafId) rafId = requestAnimationFrame(animateCursor);
-          });
-
-          row.addEventListener('mousemove', (e) => {
-            targetX = e.clientX + 165;
-            targetY = e.clientY;
-          });
-
-          row.addEventListener('mouseleave', () => {
-            active = false;
-            cursorPreview.classList.remove('is-active');
-          });
-        });
-      }
-
-      // Click toggle for inline service preview drawer
+      // Click & keyboard toggle for inline service preview drawer
       serviceRows.forEach((row) => {
         const inlineImg = row.querySelector('.service-inline-drawer img');
         if (inlineImg) {
@@ -3131,37 +2671,7 @@
       });
 
       // ----------------------------------------------------------------------
-      // 6. Animated Metrics Counter
-      // ----------------------------------------------------------------------
-      const metricEls = document.querySelectorAll('[data-target]');
-      if ('IntersectionObserver' in window) {
-        const metricObs = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              obs.unobserve(entry.target);
-              const el = entry.target;
-              const target = Number(el.getAttribute('data-target')) || 0;
-              const suffix = el.getAttribute('data-suffix') || '';
-              const start = performance.now();
-              const duration = 1200;
-
-              function step(now) {
-                const p = Math.min(1, (now - start) / duration);
-                const eased = 1 - Math.pow(1 - p, 3);
-                el.textContent = `${Math.round(target * eased)}${suffix}`;
-                if (p < 1) requestAnimationFrame(step);
-              }
-              requestAnimationFrame(step);
-            });
-          },
-          { threshold: 0.35 }
-        );
-        metricEls.forEach((el) => metricObs.observe(el));
-      }
-
-      // ----------------------------------------------------------------------
-      // 7. Edge-to-Edge Single-Line Footer Wordmark Auto-Fit (ResizeObserver)
+      // 6. Edge-to-Edge Single-Line Footer Wordmark Auto-Fit (ResizeObserver)
       // ----------------------------------------------------------------------
       const footerWordmark = document.getElementById('footer-wordmark');
       function fitFooterWordmark() {
@@ -3388,225 +2898,6 @@
         if (legalModal && legalModal.classList.contains('is-open')) closeLegalModal();
         if (inquiryModal && inquiryModal.classList.contains('is-open')) closeInquiryModal();
       });
-    })();
-  </script>
-
-  <!-- 3D Cylindrical Gallery Hero Background (Three.js ESM module) -->
-  <script type="module">
-    import * as THREE from '/assets/vendor/three.module.js';
-
-    const GALLERY_IMAGE_URLS = [
-      '/assets/prewedding.jpg',
-      '/assets/haldi.jpg',
-      '/assets/mehendi.jpg',
-      '/assets/destination.jpg',
-      '/assets/maternity.jpg',
-      '/assets/baby-newborn.jpg',
-    ];
-
-    const GALLERY_DEFAULTS = {
-      speed: 1.45,
-      scale: 1,
-      opacity: 1,
-      hue: 0,
-      saturation: 1.05,
-      brightness: 1,
-    };
-
-    function clampGallery(value, minimum, maximum) {
-      return Math.min(maximum, Math.max(minimum, value));
-    }
-
-    (function initHeroGalleryBackground() {
-      const host = document.getElementById('hero-gallery-bg');
-      const canvas = document.getElementById('hero-gallery-canvas');
-      if (!host || !canvas) return;
-
-      canvas.style.opacity = String(clampGallery(GALLERY_DEFAULTS.opacity, 0.05, 1));
-      canvas.style.filter = `hue-rotate(${clampGallery(GALLERY_DEFAULTS.hue, -180, 180)}deg) saturate(${clampGallery(GALLERY_DEFAULTS.saturation, 0, 2)}) brightness(${clampGallery(GALLERY_DEFAULTS.brightness, 0.35, 1.65)})`;
-
-      let renderer;
-      try {
-        renderer = new THREE.WebGLRenderer({
-          canvas,
-          alpha: true,
-          antialias: true,
-        });
-      } catch (err) {
-        console.warn('Hero WebGL renderer unavailable:', err);
-        return;
-      }
-
-      renderer.setClearColor(0x000000, 0);
-      if ('SRGBColorSpace' in THREE && 'outputColorSpace' in renderer) {
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-      }
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-      camera.position.z = 16.5;
-
-      const gallery = new THREE.Group();
-      scene.add(gallery);
-
-      const radius = 5.2;
-      const panelHeight = 2.15;
-      const thetaLength = Math.PI * 0.44;
-      const patchAspect = (radius * thetaLength) / panelHeight;
-
-      const geometry = new THREE.CylinderGeometry(
-        radius,
-        radius,
-        panelHeight,
-        64,
-        1,
-        true,
-        0,
-        thetaLength,
-      );
-
-      const loader = new THREE.TextureLoader();
-      loader.setCrossOrigin('anonymous');
-
-      let disposed = false;
-      let frame = 0;
-      let elapsed = 0;
-      let previousTime = 0;
-      let hostVisible = true;
-      let documentVisible = !document.hidden;
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const textures = GALLERY_IMAGE_URLS.map((url) => {
-        const texture = loader.load(url, (loaded) => {
-          if (disposed) {
-            loaded.dispose();
-            return;
-          }
-          const img = loaded.image;
-          if (img && img.width && img.height) {
-            const imgAspect = img.width / img.height;
-            loaded.wrapS = THREE.ClampToEdgeWrapping;
-            loaded.wrapT = THREE.ClampToEdgeWrapping;
-            if (imgAspect < patchAspect) {
-              const repeatY = imgAspect / patchAspect;
-              loaded.repeat.set(1, repeatY);
-              loaded.offset.set(0, Math.max(0, Math.min(1 - repeatY, 0.68 - repeatY * 0.5)));
-            } else {
-              const repeatX = patchAspect / imgAspect;
-              loaded.repeat.set(repeatX, 1);
-              loaded.offset.set((1 - repeatX) * 0.5, 0);
-            }
-            loaded.needsUpdate = true;
-          }
-          renderer.render(scene, camera);
-        });
-        if ('SRGBColorSpace' in THREE && 'colorSpace' in texture) {
-          texture.colorSpace = THREE.SRGBColorSpace;
-        }
-        texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        return texture;
-      });
-
-      const materials = Array.from({ length: 16 }, (_, index) =>
-        new THREE.MeshBasicMaterial({
-          map: textures[index % textures.length],
-          opacity: 0.96,
-          side: THREE.DoubleSide,
-          toneMapped: false,
-          transparent: true,
-        }),
-      );
-
-      materials.forEach((material, index) => {
-        const panel = new THREE.Mesh(geometry, material);
-        panel.position.y = (index - 8) * 2.55;
-        panel.rotation.y = (index / 16) * Math.PI * 4;
-        gallery.add(panel);
-      });
-
-      const render = (time = performance.now()) => {
-        const motionFactor = reducedMotion ? 0.45 : 1;
-        const safeSpeed = clampGallery(GALLERY_DEFAULTS.speed * motionFactor, 0.2, 3);
-        const safeScale = clampGallery(GALLERY_DEFAULTS.scale, 0.7, 1.35);
-        if (previousTime) {
-          elapsed += Math.min((time - previousTime) / 1000, 0.05) * safeSpeed;
-        }
-        previousTime = time;
-        gallery.rotation.y = elapsed * 0.28;
-        gallery.rotation.z = Math.sin(elapsed * 0.4) * 0.04;
-        gallery.position.y = Math.sin(elapsed * 0.9) * 1.8;
-        gallery.scale.setScalar(safeScale);
-        renderer.render(scene, camera);
-      };
-
-      const tick = (time) => {
-        if (disposed || !hostVisible || !documentVisible) {
-          frame = 0;
-          previousTime = 0;
-          return;
-        }
-        render(time);
-        frame = window.requestAnimationFrame(tick);
-      };
-
-      const start = () => {
-        if (!frame && hostVisible && documentVisible) {
-          previousTime = 0;
-          frame = window.requestAnimationFrame(tick);
-        }
-      };
-
-      const stop = () => {
-        if (frame) window.cancelAnimationFrame(frame);
-        frame = 0;
-        previousTime = 0;
-      };
-
-      const resize = () => {
-        const bounds = host.getBoundingClientRect();
-        const width = Math.max(1, Math.round(bounds.width));
-        const height = Math.max(1, Math.round(bounds.height));
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(width, height, false);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-        render();
-      };
-
-      const resizeObserver = new ResizeObserver(resize);
-      const intersectionObserver = new IntersectionObserver(([entry]) => {
-        hostVisible = entry ? entry.isIntersecting : true;
-        if (hostVisible) start();
-        else stop();
-      });
-      const handleVisibility = () => {
-        documentVisible = !document.hidden;
-        if (documentVisible) start();
-        else stop();
-      };
-
-      resizeObserver.observe(host);
-      intersectionObserver.observe(host);
-      document.addEventListener('visibilitychange', handleVisibility);
-      resize();
-      start();
-
-      window.addEventListener(
-        'pagehide',
-        () => {
-          disposed = true;
-          stop();
-          resizeObserver.disconnect();
-          intersectionObserver.disconnect();
-          document.removeEventListener('visibilitychange', handleVisibility);
-          gallery.clear();
-          geometry.dispose();
-          materials.forEach((material) => material.dispose());
-          textures.forEach((texture) => texture.dispose());
-          renderer.dispose();
-        },
-        { once: true },
-      );
     })();
   </script>
 </body>

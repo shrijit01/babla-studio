@@ -1,22 +1,11 @@
-# Babla Studio® — Wedding Photography & 4K Cinema
+# Babla Studio® — Starter (10k Tier) Website
 
-Scroll-driven, editorial showcase website for **Babla Studio®** (Rewa, Madhya Pradesh, India).
+Clean, lightweight responsive showcase website for **Babla Studio®** (Rewa, Madhya Pradesh, India) built on the `10k` branch (zero heavy 3D WebGL or cursor-follow overhead).
 
-- **Live Production (Vercel):** [https://babla-studio.vercel.app](https://babla-studio.vercel.app)
-- **Built With:** Semantic HTML5, CSS3 custom properties, Vanilla ES6+ JavaScript, self-hosted Three.js (`three` WebGL hero cylindrical ribbon gallery), and 3D cylindrical portfolio carousel.
+## Architecture & Sections
 
-## Features & Compliance Safeguards
-
-- **Hero 3D Cylindrical Gallery:** Continuously animated Three.js curved panel background featuring studio photography (`assets/*.jpg`) with reduced-motion sensitivity.
-- **3D Curved Selected Work Carousel & Lightbox:** Drag/touch/keyboard-navigable archive viewer (`ArrowLeft` / `ArrowRight` / `Escape`).
-- **Interactive Capabilities & Services:** Borderless hover preview and keyboard-accessible expandable drawers (`Enter` / `Space`).
-- **14-Point Legal, Privacy & Accessibility Controls:**
-  - Privacy Policy (India DPDP Act 2023 & IT Rules aligned)
-  - Terms & Conditions + Quote / Color Disclaimers + Rewa, MP Jurisdiction
-  - Cookie Policy & Essential-First Consent Banner (`localStorage` preference only, zero ad/analytics cookies)
-  - Refund, Rescheduling & Cancellation Policy
-  - Minimal-Data Inquiry Form with Mandatory Unchecked Opt-In Consent (zero unnecessary fields or backend PII storage)
-  - Third-Party Services Disclosure (zero hidden tracking `<iframe>` embeds; self-hosted Three.js)
-  - Image Copyright, Stock License Attribution & 48-Hour Photo / Minor Takedown Notice
-  - WCAG 2.1 Level AA enhancements (skip link, semantic landmarks, focus-visible indicators, verified contrast, keyboard support)
-  - HTTPS security headers (`vercel.json`) and `rel="noopener noreferrer"` on external links.
+- **Editorial Static Hero:** Clean split hero with `Babla Studio®` headline, value statement, WhatsApp / call actions, and featured pre-wedding showcase portrait (`/assets/prewedding.jpg`).
+- **Selected Work (6-Photo Grid + Lightbox):** Responsive 3-column / 2-column / 1-column grid displaying the 6 core photography categories (`Pre-Wedding Shoot`, `Haldi Ceremony`, `Mehendi & Henna`, `Baby Shoot & Newborn`, `Maternity Shoot`, `Destination Wedding`) with an accessible keyboard-navigable Lightbox (`01 / 06`–`06 / 06`) and `Book Now →` CTA.
+- **Studio Manifesto & Stats:** Rewa studio address, Pan-India coverage notes, and key studio metrics (`20+`, `500+`, `100%`, `Pan-India`).
+- **Capabilities & Services Accordion:** 7 interactive service rows expandable via click or keyboard (`Enter` / `Space`) with clean inline image previews and direct WhatsApp booking pills.
+- **FAQ, Booking & Full 14-Point Compliance:** Essential-first Cookie Consent banner & settings, tabbed Legal & Trust Center (`Privacy Policy`, `Terms & Conditions`, `Cookie Policy`, `Refund Policy`, `Image Copyright`, `Third-Party Embeds`, `Accessibility & 14-Check Audit`), minimal-data consent-gated Inquiry Form, WCAG 2.1 AA landmarks/focus states, and security headers (`vercel.json`).
