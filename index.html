@@ -1078,6 +1078,37 @@
       animation: waPulse 2.6s var(--ease) infinite;
     }
 
+    /* Fixed Bottom-Right Floating Scroll-to-Top Button (stacked above WhatsApp) */
+    .floating-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 90px;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 50%;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 30px -6px rgba(11, 11, 11, 0.32);
+      transition: transform 0.28s var(--ease), background-color 0.25s var(--ease), box-shadow 0.28s var(--ease);
+    }
+    .floating-top-btn svg {
+      transition: transform 0.28s var(--ease);
+    }
+    .floating-top-btn:hover {
+      transform: scale(1.07);
+      background-color: var(--accent);
+      box-shadow: 0 18px 36px -6px rgba(11, 11, 11, 0.4);
+    }
+    .floating-top-btn:hover svg {
+      transform: translateY(-2px);
+    }
+
     /* ==========================================================================
        9. KEYBOARD-NAVIGABLE LIGHTBOX MODAL
        ========================================================================== */
@@ -2064,8 +2095,19 @@
   </footer>
 
   <!-- ========================================================================
-       8. FIXED BOTTOM-RIGHT LOGO-ONLY WHATSAPP BUTTON
+       8. FIXED BOTTOM-RIGHT FLOATING ACTIONS (SCROLL TO TOP + WHATSAPP)
        ======================================================================== -->
+  <button id="scroll-top-btn"
+          type="button"
+          aria-label="Scroll to top"
+          title="Scroll to top"
+          class="floating-top-btn">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m5 12 7-7 7 7" />
+      <path d="M12 19V5" />
+    </svg>
+  </button>
+
   <a href="https://wa.me/919713197312?text=Hi%20Babla%20Studio%2C%20I%27d%20like%20to%20inquire%20about%20wedding%20photography%20%26%20cinema."
      target="_blank" rel="noopener noreferrer"
      aria-label="Chat with Babla Studio on WhatsApp"
@@ -2677,6 +2719,14 @@
       if (legalModal) {
         legalModal.addEventListener('click', (e) => {
           if (e.target === legalModal) closeLegalModal();
+        });
+      }
+
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener('click', () => {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
         });
       }
 
